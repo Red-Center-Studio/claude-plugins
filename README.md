@@ -1,6 +1,6 @@
 # Red Center Studio Claude plugins
 
-A plugin marketplace for Claude Code and Claude with seven plugins:
+A plugin marketplace for Claude Code and Claude with eight plugins:
 
 | Plugin | What it does | Cost |
 |---|---|---|
@@ -11,6 +11,7 @@ A plugin marketplace for Claude Code and Claude with seven plugins:
 | `webdesk` | An agent builds a complete one-page small business website from a short brief and returns a ZIP the business owns | Prepaid credits from $29 USD per website |
 | `nocode-migration-audit` | Read-only audit of a no-code app before porting it to code: a neutral app spec and a plain-language report | Free, MIT |
 | `nocode-migrator` | Move a Bubble® app's data, files, and full UI and backend into your own Cloudflare account with checks at every step | Free audit, plan, 10-page preview and 1,000-record trial; passes from $39 USD |
+| `sharehousehub` | Find share house rooms in Australia, check a room ad for scam signals, get tenancy rules with sources and split costs; members can manage a house | Free with no sign-in, membership optional |
 
 ## Install in Claude Code
 

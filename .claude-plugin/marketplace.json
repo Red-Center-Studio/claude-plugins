@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Claude plugins from Red Center Studio: free website checks, small business websites, website monitoring, questionnaire filling from approved answers, a read-only audit of no-code apps, and a no-code app and data migrator to Cloudflare.",
-    "version": "1.3.0"
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -105,6 +105,23 @@
         "workers",
         "d1",
         "r2"
+      ]
+    },
+    {
+      "name": "sharehousehub",
+      "source": {
+        "source": "github",
+        "repo": "Red-Center-Studio/sharehousehub-claude-plugin"
+      },
+      "description": "SharehouseHub: find share house rooms, check a room ad for scam signals, tenancy rules with sources and split costs, free with no sign-in. Members can manage a house.",
+      "category": "productivity",
+      "keywords": [
+        "sharehouse",
+        "rooms-for-rent",
+        "australia",
+        "tenancy",
+        "scam-check",
+        "bill-split"
       ]
     }
   ]
