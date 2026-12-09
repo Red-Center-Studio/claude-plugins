@@ -1,0 +1,15 @@
+# Draft entry for the awesome-opencode list (https://github.com/awesome-opencode/awesome-opencode).
+# Target folder in that repo: data/projects/claude-plugins.yaml
+# Submission is blocked until this repository reaches 25 stars, which is a hard entry rule there.
+name: Claude plugins by Red Center Studio
+repo: https://github.com/Red-Center-Studio/claude-plugins
+tagline: Website audits, Bubble to Cloudflare migration, monitoring and questionnaire filling, from Claude Code or OpenCode.
+description: >-
+  A Claude Code plugin marketplace that also works from OpenCode. Website
+  checks (AI search readiness, AI crawler access, domain and TLS health, DNS
+  single points of failure, Bubble error decoding), a Bubble to Cloudflare
+  data and app migrator, small business website publishing, scheduled site
+  monitoring and security questionnaire filling from approved answers. Every
+  server is remote HTTPS, so OpenCode needs only an mcp block in opencode.json
+  with no local process. The three hosted servers use OAuth with dynamic client
+  registration. Works in OpenCode V1 and V2.
