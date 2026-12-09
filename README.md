@@ -63,8 +63,6 @@ Setup steps for each connector are in https://github.com/Red-Center-Studio/claud
 - Security and support contact: hello@redcenterstudio.com
 - Studio: https://redcenterstudio.com
 
-Bubble® is a registered trademark of Bubble Group, Inc. Red Center Studio is not affiliated with, endorsed by or certified by Bubble or Anthropic.
-
 ## Other agents
 
 This marketplace is for Claude Code. The same MCP servers work in other agents without a build step:
@@ -72,3 +70,5 @@ This marketplace is for Claude Code. The same MCP servers work in other agents w
 - **Google Antigravity**: install the plugin from `Red-Center-Studio/red-center-studio-plugin`, which bundles all eight servers with OAuth already wired.
 - **OpenCode, Cursor and any MCP client**: point the client at the server URLs in that repository's README. There is no SDK and no local process.
 - **Claude Desktop, mobile and web**: add a custom connector per server. The steps are on [redcenterstudio.com/claude-connectors](https://redcenterstudio.com/claude-connectors/).
+
+Bubble® is a registered trademark of Bubble Group, Inc. Red Center Studio is not affiliated with, endorsed by or certified by Bubble or Anthropic.
