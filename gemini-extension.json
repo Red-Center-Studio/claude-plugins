@@ -1,0 +1,45 @@
+{
+  "name": "red-center-studio-plugins",
+  "version": "1.4.0",
+  "description": "Claude plugins from Red Center Studio: website checks, small business websites, website monitoring, questionnaire filling and a no-code app and data migrator to Cloudflare.",
+  "mcpServers": {
+    "rcs-tools": {
+      "httpUrl": "https://redcenterstudio.com/api/tools/mcp"
+    },
+    "webdesk-claude": {
+      "httpUrl": "https://mcp.redcenterstudio.com/mcp"
+    },
+    "site-watch": {
+      "httpUrl": "https://mcp.redcenterstudio.com/sitewatch/mcp"
+    },
+    "vaultsheet": {
+      "httpUrl": "https://mcp.redcenterstudio.com/vaultsheet/mcp"
+    },
+    "webdesk": {
+      "httpUrl": "https://redcenterstudio.com/api/webdesk/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WEBDESK_API_KEY}"
+      }
+    },
+    "nc-migrator": {
+      "httpUrl": "https://nc.redcenterstudio.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${NC_MIGRATOR_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "WebDesk API key",
+      "description": "Your WebDesk API key (starts with wd_). Create one free at https://redcenterstudio.com/webdesk/agents/",
+      "envVar": "WEBDESK_API_KEY",
+      "sensitive": true
+    },
+    {
+      "name": "Migrator API key",
+      "description": "Optional nc_... API key from https://redcenterstudio.com/app-mover/. Leave blank for the free audit, plan, 5-page preview and 1,000-record trial.",
+      "envVar": "NC_MIGRATOR_KEY",
+      "sensitive": true
+    }
+  ]
+}
