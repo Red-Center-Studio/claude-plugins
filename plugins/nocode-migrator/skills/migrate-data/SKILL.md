@@ -10,7 +10,7 @@ Run this skill after auditing and agreeing on the mapping plan (`audit-bubble`).
 ## Non-negotiable rules
 
 1. **Credentials never enter chat**: Use `nc_connect` for every token (Cloudflare API token, R2 Access Key ID / Secret Access Key, Bubble Data API token). Never ask the owner to paste credentials in chat.
-2. **Explicit consent before spending**: Paid stages (`nc_schema`, `nc_export`, `nc_load`, `nc_files`, `nc_users`, `nc_access`, `nc_redirects`, `nc_verify`, `nc_cutover`) return a cost or pass estimate first unless covered by an active pass or free trial (up to 1,000 records and 250 MB of files once per app). Always show the estimate and get explicit owner approval before calling with `go_ahead: true` (or `upgrade: true` if upgrading tiers).
+2. **Explicit consent before spending**: Paid stages (`nc_schema`, `nc_export`, `nc_load`, `nc_files`, `nc_users`, `nc_access`, `nc_redirects`, `nc_verify`, `nc_cutover`) return a cost or pass estimate first unless covered by an active pass or free trial (up to 5,000 records and 1 GB of files once per app). Always show the estimate and get explicit owner approval before calling with `go_ahead: true` (or `upgrade: true` if upgrading tiers).
 3. **Overwrite safety**: Never pass `truncate_first: true` to `nc_load` without explicit owner confirmation AND `confirm_overwrite: true`.
 4. **No password migration**: Tell the owner upfront that Bubble does not export password hashes, so `nc_users` prepares login identities (`magic_link` or `reset_email`) without sending emails.
 5. **Owner controls DNS**: `nc_cutover` never modifies DNS or the source app. Keep rollback steps visible throughout and call `nc_cutover(complete: true, confirm_cutover: true)` only after live cutover is verified.
