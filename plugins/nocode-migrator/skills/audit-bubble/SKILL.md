@@ -12,7 +12,7 @@ Use this skill when the owner asks to audit a Bubble® app, estimate migration e
 - Never ask the owner to paste API keys, passwords, or Data API tokens into chat. Always use `nc_connect` so credentials go on the 30-minute one-time secure page.
 - Never apply `skip_types`, `skip_fields`, or `primitive_lists` without presenting the full inventory first and getting the owner's agreement.
 - Make sure the workflow stays strictly read-only on the source app.
-- Use `nc_ping` if reachability is unsure, and `nc_account` to explain pass tiers, free trial limits (up to 1,000 records and 250 MB of files once per app), or current credit balance.
+- Use `nc_ping` if reachability is unsure, and `nc_account` to explain pass tiers, free trial limits (up to 5,000 records and 1 GB of files once per app), or current credit balance.
 
 ## Workflow A: Data & schema audit (`nc_audit` -> `nc_plan`)
 
