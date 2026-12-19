@@ -39,7 +39,7 @@ When the owner wants to move UI pages and workflows as code in addition to data 
    - Per-page and reusable readiness breakdown,
    - Automatic replacements vs manual items (HTML blocks, unsupported plugins, complex rules),
    - Re-enterable secret names stripped during upload,
-   - Tier quote (Small up to 10 pages `$159 USD`, Standard up to 30 `$299 USD`, Large up to 80 `$389 USD` (81 to 250 pages add `$3 USD` per page over 80; over 250 is a custom quote), or Developer mode `$45 USD`; includes a free preview of up to 10 core pages).
+   - Price: the App Mover kit is free for apps up to 25 pages and $49.99 USD once for 26 to 100 pages, after a free 5-page preview. Prefer it done for you? From $199 USD after a free quote. Current prices: https://redcenterstudio.com/app-mover/
 
 ## Reporting back
 

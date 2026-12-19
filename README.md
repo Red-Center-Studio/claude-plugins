@@ -32,8 +32,8 @@ A plugin marketplace for Claude Code and Claude with eight plugins:
 
 ### How it works / what it costs / what you own
 
-- **App Mover (full rebuild on your Cloudflare account):** https://redcenterstudio.com/app-mover/ - Small `$159 USD` (up to 10 pages), Standard `$299 USD` (up to 30 pages), Large `$389 USD` (up to 80 pages; 81 to 250 add `$3 USD`/page; over 250 custom quote), Developer mode `$45 USD` (includes matching data pass, 2 rebuild rounds, 30-day fix window).
-- **Data Migrator (schema, records, files, privacy rules, redirects):** https://redcenterstudio.com/app-mover/?tab=data#run - Free 1,000-record trial (7 days); 30-day passes `$39 USD` Starter (10k records, 1 GB), `$69 USD` Migration (100k records, 5 GB), `$199 USD` Large (500k records, 50 GB).
+- **App Mover (full rebuild on your Cloudflare account):** https://redcenterstudio.com/app-mover/ - The App Mover kit is free for apps up to 25 pages and $49.99 USD once for 26 to 100 pages, after a free 5-page preview. Prefer it done for you? From $199 USD after a free quote. Current prices: https://redcenterstudio.com/app-mover/
+- **Data Migrator (schema, records, files, privacy rules, redirects):** https://redcenterstudio.com/app-mover/?tab=data#run - Free data trial of up to 5,000 records and 1 GB of files, once per app. The kit prices above cover the data move.
 - **What you own:** 100% of the generated TypeScript, React, Hono, and Drizzle code running in your own Cloudflare account (Workers, D1, R2) with no ongoing platform fee.
 
 ## Use them as connectors in Claude
