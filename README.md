@@ -33,7 +33,7 @@ A plugin marketplace for Claude Code and Claude with eight plugins:
 ### How it works / what it costs / what you own
 
 - **App Mover (full rebuild on your Cloudflare account):** https://redcenterstudio.com/app-mover/free-kit/ - a free migration kit for apps of up to 25 pages. The page has the current limits and prices, and `nc_finalise_quote` shows the exact total before anything is charged.
-- **Data Migrator (schema, records, files, privacy rules, redirects):** https://redcenterstudio.com/app-mover/?tab=data#run - free trial of up to 5,000 records and 1 GB of files, once per app. Bigger moves are a free quote from the studio.
+- **Data Migrator (schema, records, files, privacy rules, redirects):** https://redcenterstudio.com/app-mover/?tab=data#run - free trial of up to 5,000 records and 1 GB of files, once per app. The page has the current options for bigger moves.
 - **What you own:** 100% of the generated TypeScript, React, Hono, and Drizzle code running in your own Cloudflare account (Workers, D1, R2) with no ongoing platform fee.
 
 ## Use them as connectors in Claude
