@@ -12,7 +12,7 @@ Use this skill when the owner asks to audit a Bubble® app, estimate migration e
 - Never ask the owner to paste API keys, passwords, or Data API tokens into chat. Always use `nc_connect` so credentials go on the 30-minute one-time secure page.
 - Never apply `skip_types`, `skip_fields`, or `primitive_lists` without presenting the full inventory first and getting the owner's agreement.
 - Make sure the workflow stays strictly read-only on the source app.
-- Use `nc_ping` if reachability is unsure, and `nc_account` to explain pass tiers, free trial limits (up to 1,000 records and 250 MB of files once per app), or current credit balance.
+- Use `nc_ping` if reachability is unsure, and `nc_account` to explain pass tiers, the free data trial (up to 5,000 records and 1 GB of files once per app), or what the owner has bought.
 
 ## Workflow A: Data & schema audit (`nc_audit` -> `nc_plan`)
 
@@ -30,7 +30,7 @@ Use this skill when the owner asks to audit a Bubble® app, estimate migration e
 
 ## Workflow B: Full App Mover readiness score (`.bubble` export)
 
-When the owner wants to move UI pages and workflows as code in addition to data (requires a Bubble Starter plan or higher to export the `.bubble` file from Bubble Settings -> General):
+When the owner wants to move UI pages and workflows as code in addition to data (the `.bubble` file is exported from Bubble Settings -> General; exporting may need a paid Bubble plan):
 
 1. Call `nc_connect` with `purpose: "export"` (and existing `job_id`, or `app_base_url` + `version` for a new job).
 2. Instruct the owner to upload their `.bubble` export file on the returned secure link (`settings.secure` secrets are stripped in transit before storage, never saved or logged).
@@ -39,7 +39,7 @@ When the owner wants to move UI pages and workflows as code in addition to data 
    - Per-page and reusable readiness breakdown,
    - Automatic replacements vs manual items (HTML blocks, unsupported plugins, complex rules),
    - Re-enterable secret names stripped during upload,
-   - Tier quote (Small up to 10 pages `$159 USD`, Standard up to 30 `$299 USD`, Large up to 80 `$389 USD` (81 to 250 pages add `$3 USD` per page over 80; over 250 is a custom quote), or Developer mode `$45 USD`; includes a free preview of up to 10 core pages).
+   - Kit quote, as `nc_compile_plan` returns it (quote only the tool's price, never one from memory). Every app gets a free preview of 5 core pages first. Pages are built; workflows are left for the owner to finish with the handover prompt, or the studio can finish the app through its free quote form.
 
 ## Reporting back
 

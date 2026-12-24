@@ -14,27 +14,24 @@ Requires uploading the app's `.bubble` export via `nc_connect(purpose: "export")
 1. **Plan & customise (free)**:
    - Call `nc_compile_plan` to review the move score, page list, and automatic vs manual features.
    - Optional `nc_changes`: queue pre-build modifications to data model fields, privacy rules, backend workflows, or pages (for example renaming fields, tightening rules, or adding routes).
-   - Optional `nc_basket`: inspect or select modular add-ons (such as `admin_dashboard`, `web_analytics`, `ai_assistant`, `claude_connector`, `weekly_backup`, or micro UI add-ons like `speed_search`, `accessibility`, `dark_mode`, `cookie_banner`). Only list what `nc_basket` returns: add-ons that are off sale for now never appear and must not be offered or used as examples. An add-on that needs setup says so in its `needs` text, so pass that on to the owner. Only built add-ons can be charged.
+   - Optional `nc_basket`: switch the optional Fable Polish rounds on or off. It is the only add-on.
 2. **Free 5-page live preview (core routes first) (`nc_preview` + `nc_preview_status`)**:
    - Call `nc_preview` with `job_id` (and up to 5 page keys, or leave them out for the 5 core-route defaults) to rebuild and deploy a free interactive preview of up to 5 pages link before any purchase.
    - Poll with `nc_preview_status` until the build completes and share the signed preview URL with the owner.
 3. **Quote & guided full move (`nc_finalise_quote` -> `nc_move`)**:
-   - Call `nc_finalise_quote` to compute the exact itemized quote (finalise tier `$159` Small / `$299` Standard / `$389` Large or `$45` Developer mode (81 to 250 pages add $3 USD per page over 80; over 250 pages is a custom quote), plus selected built add-ons and any extra-app discount; includes the matching data migration pass and 2 rebuild rounds).
+   - Call `nc_finalise_quote` to show the exact total for this app, including Fable Polish if switched on. Quote only the price the tool returns, never one from memory.
    - Show the exact USD breakdown and get **explicit owner consent** before advancing past any payment, deploy, or cutover prompt inside `nc_move`.
-   - Call `nc_move` to orchestrate credentials (`nc_connect`), data migration, full backend/UI compilation in the Cloudflare build container, automated verification (`workerd` tests + checks; failed items refund automatically), and staging deployment into the owner's own Cloudflare account.
+   - Call `nc_move` to orchestrate credentials (`nc_connect`), data migration, full backend/UI compilation in the Cloudflare build container, automated verification (`workerd` tests and checks, with any failures reported to the owner), and staging deployment into the owner's own Cloudflare account.
    - Never pass `confirm_price_usd`, `confirm_add_ons: true`, `confirm_go_live: true`, or `confirm_cutover: true` without explicit owner confirmation in chat.
-4. **What to tell the owner about the build**:
-   - Paid builds use Claude Sonnet for every page, and any page still under the pass mark gets a retry round from the stronger Claude Opus 5.5.
-   - Paying starts the full build straight away. The Cloudflare and R2 details are asked right after payment and never block the build; only the data move, the deploy and the export wait for verified details.
-   - Service keys (Stripe, Google sign-in, email and similar) are optional. They can be added any time after the build, even once the app is live in Cloudflare, and any service can be left off.
-   - Sign-in email: when the app's domain is in the owner's own Cloudflare account and no other email key is saved, the moved app sends sign-in links and its other emails through Cloudflare Email Sending from the owner's domain, with no email key. A saved Brevo, SendGrid or similar key still wins. The Cloudflare token permission "Account, Email Sending, Edit" is optional; without it the app keeps the email provider it had. Say it in those words and never present an email key as required.
-   - Some moved apps need small touch-ups, because translating visual workflows and plugins is never word for word. Say so honestly.
-   - After the move the owner can keep improving the app with their own AI coding agent (Claude Code, Antigravity and similar). A paid build comes with a ready polish prompt, also in the delivered README.
-   - Work is saved for 30 days from the last activity on a paid move (7 days for a free preview). The editor shows an estimate of when the build will be ready, and the owner is emailed when it is ready or when action is needed.
-5. **Data hygiene (`nc_forget`)**:
+4. **Data hygiene (`nc_forget`)**:
    - Call `nc_forget` anytime the owner asks to delete their uploaded `.bubble` export and temporary build artifacts immediately.
+5. **After the build: what to tell the owner**:
+   - Open `MANUAL.md` first. It lists every step, rule and key that still needs a person, and the move report says which pages and workflows came over.
+   - **Suspended members**: every cancel, appeal and delete-account action the compiler finds is closed to a suspended member until the owner opens it in `custom/access.ts`. `MANUAL.md` has the line to add for each one and what to check first. Until a cancel is opened, a suspended member cannot stop paying inside the app, so the owner ends the subscription when suspending someone. Never open one without the owner's yes.
+   - **Scheduled jobs and reminders** stay paused until go-live, so members do not get them from the old and the new app. Switch them off in the old app at go-live.
+   - **Existing kits** get engine fixes through "Update my app" in the editor. Pages that were already written stay as they are, and code that was downloaded does not change.
 
-## Path 2: Developer Mode (`$45 USD`) or manual Worker rebuild
+## Path 2: Manual Worker rebuild
 
 When building custom handlers manually around the outputs generated by `nc_schema`, `nc_access`, `nc_files`, `nc_users`, and `nc_redirects`:
 
@@ -44,3 +41,10 @@ When building custom handlers manually around the outputs generated by `nc_schem
 4. **Files & uploads (`file_map` from `nc_files`)**: Resolve migrated records by R2 content-hash key, serve downloads through authenticated Worker routes with `X-Content-Type-Options: nosniff` and `sandbox` CSP for active file types, and fall back to legacy URLs only during the 30-day transition window.
 5. **Routing & SEO (`redirects.ts` from `nc_redirects`)**: Mount `redirects.ts` early in the Worker fetch handler (or `_redirects` on static assets) so legacy Bubble URLs return clean `301` responses before SSR/API routes run.
 6. **Verification**: Run `tsc --noEmit`, automated Vitest + `workerd` integration tests (including deny tests for private resources), and the `nc_redirects` curl check script against staging before switching DNS.
+7. **Behaviour to keep when you edit or add handlers**:
+   - **Passwords**: replacing an existing password needs the current one or a fresh emailed link, with a limit on wrong tries.
+   - **File keys**: a file key in a request is only accepted when that person may read the file. Check it before saving it to a record.
+   - **Dates**: store moments (ISO 8601 in UTC), show them in the app's own time zone, and refuse a day that no calendar has.
+   - **Money**: save divided amounts in whole cents.
+   - **Edits**: leaving a value out keeps what is stored; `null` or an empty list clears it.
+   - **Failures**: tell the owner when a job, a change handler or an outside service fails. Never swallow the error.

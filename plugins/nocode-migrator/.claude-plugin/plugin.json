@@ -1,8 +1,8 @@
 {
   "name": "nocode-migrator",
   "displayName": "Bubble to Cloudflare App & Data Migrator",
-  "version": "0.4.3",
-  "description": "Move a Bubble® app's data, files, and full UI and backend into your own Cloudflare account with checks at every step. Free audit, plan, 5-page preview, and 1,000-record trial; passes from $39 USD.",
+  "version": "0.4.4",
+  "description": "Move a Bubble® app's data, files, and full UI and backend into your own Cloudflare account with checks at every step. Free migration kit for apps of up to 25 pages, with a free 5-page preview and a 5,000-record data trial.",
   "author": {
     "name": "Red Center Studio",
     "url": "https://redcenterstudio.com"
@@ -28,7 +28,7 @@
     "nc_migrator_key": {
       "type": "string",
       "title": "Migrator API key (optional)",
-      "description": "Leave empty for the free audit, plan, 5-page preview, and 1,000-record trial. After you buy a pass or credits at https://redcenterstudio.com/app-mover/ paste the key (starts with nc_) shown once after payment.",
+      "description": "Leave empty for the free kit (up to 25 pages), the 5-page preview and the 5,000-record data trial. After buying the paid kit at https://redcenterstudio.com/app-mover/ paste your nc_ key here.",
       "required": false,
       "sensitive": true
     }

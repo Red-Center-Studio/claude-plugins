@@ -37,7 +37,7 @@
     },
     {
       "name": "Migrator API key",
-      "description": "Optional nc_... API key from https://redcenterstudio.com/app-mover/. Leave blank for the free audit, plan, 5-page preview and 1,000-record trial.",
+      "description": "Optional nc_... API key from https://redcenterstudio.com/app-mover/. Leave blank for the free kit (up to 25 pages), the 5-page preview and the 5,000-record data trial.",
       "envVar": "NC_MIGRATOR_KEY",
       "sensitive": true
     }
