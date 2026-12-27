@@ -9,7 +9,7 @@ Five read-only tools on the `rcs-tools` MCP server. No API key. They read public
 
 | Tool | Input | Use it for |
 |---|---|---|
-| `geo_audit` | `url` | A score out of 100 for AI search readiness: AI crawler access in robots.txt, sitemap, llms.txt, structured data, titles. Each check passes, warns or fails, with copy-paste fixes. |
+| `geo_audit` | `url` | A score out of 100 for AI search readiness: AI crawler access in robots.txt, text readable without JavaScript, sitemap, structured data, titles. Each check passes, warns or fails, with copy-paste fixes. An llms.txt draft is an optional extra and not part of the score. |
 | `domain_health` | `domain` | When the domain and the latest certificate expire, whether the site answers over HTTPS, DNS basics, and email security (SPF, DMARC, DKIM), each with pass, warn or fail and a plain fix. |
 | `ai_crawler_check` | `url` | Whether the AI search crawlers from OpenAI, Anthropic, Perplexity and Google can reach the site: the robots.txt rule for each and a firewall test, with copy-paste fixes. |
 | `spof_scan` | `domain` | Which vendors run the domain's DNS, email, sign-in, hosting and outbound email, a risk score, and what a single outage would stop. Public DNS only. |
